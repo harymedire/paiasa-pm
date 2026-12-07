@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "steval_vl53l9")(type "KiCad")(uri "${KIPRJMOD}/steval_vl53l9.pretty")(options "")(descr "STEVAL-VL53L9 reconstruction footprints"))
+)
