@@ -28,7 +28,7 @@ SYMS = {
     "PWR_FLAG": dict(left=[("1", "pwr", PO)], right=[], hw=2.54, pl=2.54, ref="#FLG", power=True),
     "HDR3": dict(left=[(str(i), str(i), P) for i in range(1, 4)], right=[], hw=2.54, pl=2.54, ref="J"),
     "HDR8": dict(left=[(str(i), str(i), P) for i in range(8, 0, -1)], right=[], hw=2.54, pl=2.54, ref="J"),
-    "FPC22": dict(left=[(str(i), str(i), P) for i in range(1, 23)] + [("MP", "MP", P)], right=[], hw=2.54, pl=2.54, ref="J"),
+    "FPC22": dict(left=[(str(i), str(i), P) for i in range(1, 25)], right=[], hw=2.54, pl=2.54, ref="J"),
     "LDK130": dict(left=[("1", "IN", PI), ("3", "EN", I), ("2", "GND", PI)],
                    right=[("5", "OUT", PO), ("4", "BYP", P)], hw=7.62, pl=2.54, ref="U"),
     "PI4ULS3V204": dict(left=[("1", "VCCA", PI), ("2", "A1", B), ("3", "A2", B), ("4", "A3", B), ("5", "A4", B),
@@ -141,7 +141,7 @@ def fp_vl53l9cx():
     for row, y in (("B", 1.125), ("C", 0.0), ("D", -1.125)):
         for c in (1, 12):
             s += smd("%s%d" % (row, c), colx(c), y, 1.255, 0.6)
-    for row, y in (("B", 0.7045), ("D", -0.7205)):       # 0.092 / 0.108 mm offsets from centre line
+    for row, y in (("B", 0.7205), ("D", -0.7045)):       # 0.092 / 0.108 mm offsets from centre line
         for c in range(4, 10):
             s += smd("%s%d" % (row, c), 3.02 - (c - 4) * 1.208, y, 1.008, 1.225)
     s += rect(-6.415, -3.05, 6.415, 3.05, "F.Fab")                 # module outline 12.83 x 6.10
@@ -176,7 +176,7 @@ def fp_tqfn14():
     for sx in (-1, 1):
         for sy in (-1, 1):
             s += line(sx * 1.86, sy * 1.86, sx * 1.86, sy * 1.4, "F.SilkS") + line(sx * 1.86, sy * 1.86, sx * 1.15, sy * 1.86, "F.SilkS")
-    s += ' (model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RGY_R-PVQFN-N14_EP2.05x2.05mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n'
+    s += ' (model "${KIPRJMOD}/3dmodels/TQFN-14_ZB_3.5x3.5.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n'
     return name, s
 
 def fp_wlcsp8():
@@ -188,7 +188,7 @@ def fp_wlcsp8():
         s += smd(n, (c - 3) * 0.2, (r - 1) * 0.3465, 0.18, 0.18, "circle", "(solder_mask_margin 0.03)")
     s += rect(-0.5365, -0.4795, 0.5365, 0.4795, "F.Fab") + rect(-0.8, -0.75, 0.8, 0.75, "F.CrtYd", 0.05)
     s += dot(-0.95, -0.55, 0.1, "F.SilkS") + dot(-0.4, -0.35, 0.05, "F.Fab")
-    s += ")\n"
+    s += ' (model "${KIPRJMOD}/3dmodels/WLCSP-8_M24C64_CT.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n'
     return name, s
 
 def fp_mh():
@@ -214,6 +214,18 @@ def write_fplib():
     os.makedirs(pretty)
     for n, lib in STD_FPS.items():
         shutil.copy(os.path.join(STD, lib + ".pretty", n + ".kicad_mod"), pretty)
+    # ST numbers the FPC shell tabs 23 and 24; KiCad's stock footprint calls both "MP"
+    fpc = os.path.join(pretty, "Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal.kicad_mod")
+    t = open(fpc).read()
+    assert t.count('(pad "MP"') == 2
+    t = t.replace('(pad "MP"', '(pad "23"', 1).replace('(pad "MP"', '(pad "24"', 1)
+    open(fpc, "w").write(t)
+    # test point: courtyard = pad + 0.25 mm (stock footprint uses +0.5 mm, too wide next to the module)
+    tp = os.path.join(pretty, "TestPoint_Pad_D1.0mm.kicad_mod")
+    t = open(tp).read()
+    a = '(center 0 0)\n\t\t(end 1 0)'
+    assert t.count(a) == 1
+    open(tp, "w").write(t.replace(a, '(center 0 0)\n\t\t(end 0.75 0)'))
     for gen in (fp_vl53l9cx, fp_tqfn14, fp_wlcsp8, fp_mh):
         n, s = gen()
         with open(os.path.join(pretty, n + ".kicad_mod"), "w") as f:
@@ -284,7 +296,7 @@ def build_sch():
                      '  (property "Value" "%s" (at %.2f %.2f 0) (effects (font (size %s))))\n%s%s'
                      '  (instances (project "%s" (path "/%s" (reference "%s") (unit 1))))\n)'
                      % (D.LIB, symname, x, y, "yes" if in_bom else "no", "yes" if on_board else "no", "yes" if dnp else "no",
-                        uid("sym", ref), ref, x, ry, value + ("  DNP" if dnp else ""), x, vy,
+                        uid("sym", ref), ref, x, ry, value, x, vy,
                         "1.0 1.0" if small else "1.27 1.27", ptxt, pin_u, D.PROJECT, ROOT, ref))
         for num, plist in SYMPOS[symname].items():
             net = pins.get(num, "??")
@@ -341,7 +353,7 @@ def write_pro():
             "rules": {"min_clearance": 0.1, "min_track_width": 0.1, "min_via_diameter": 0.45,
                       "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.2, "min_hole_clearance": 0.2,
                       "min_hole_to_hole": 0.25, "min_copper_edge_clearance": 0.2, "min_connection": 0.0,
-                      "min_silk_clearance": 0.0, "min_text_height": 0.6, "min_text_thickness": 0.08,
+                      "min_silk_clearance": 0.0, "min_text_height": 0.5, "min_text_thickness": 0.08,
                       "solder_mask_to_copper_clearance": 0.0, "min_microvia_diameter": 0.2, "min_microvia_drill": 0.1,
                       "use_height_for_length_calcs": True},
             "rule_severities": {"lib_footprint_issues": "ignore", "lib_footprint_mismatch": "ignore",

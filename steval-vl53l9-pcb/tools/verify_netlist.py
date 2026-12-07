@@ -35,7 +35,7 @@ def parse_pcb(path):
     return nets
 
 # pin-name aliases between the ST drawing and this reconstruction (documented deviations)
-ALIAS = {("J1", "23"): ("J1", "MP"), ("J1", "24"): ("J1", "MP")}
+ALIAS = {}
 ALIAS.update({(("U3", "C%d" % i)): ("U3", "D%d" % i) for i in range(4, 10)})  # ST symbol labels thermal row C4-C9; datasheet D4-D9
 
 def norm(nets, drop_single=True):
