@@ -250,14 +250,19 @@ def route_board(strategy=0, save=True, first=(), pre=(), prefan=()):
         pads = pads_by_net[nn]
         p = next(q for q in pads if q["ref"] == ref and q["num"] == num)
         others = [q for q in pads if q is not p]
-        tcells = [c for q in others for c in pad_cells(q)]
         nid = nid_of(nn); netinfo = b.FindNet(nn)
+        others.sort(key=lambda o: abs(o["c"][0] - p["c"][0]) + abs(o["c"][1] - p["c"][1]))
         path, ww = None, W_SIG
-        if nn in power_set:
-            path, ww = astar(set(pad_cells(p)), tcells, nid, "pwr"), W_PWR
+        for o in others[:3]:                    # nearest pads, one at a time (keeps the A* heuristic sharp)
+            tcells = pad_cells(o)
+            if nn in power_set:
+                path, ww = astar(set(pad_cells(p)), tcells, nid, "pwr"), W_PWR
+            if path is None:
+                path, ww = astar(set(pad_cells(p)), tcells, nid, "sig"), W_SIG
+            if path is not None:
+                break
         if path is None:
-            path, ww = astar(set(pad_cells(p)), tcells, nid, "sig"), W_SIG
-        if path is None:
+            print("  pre-route failed:", nn, ref, num)
             continue
         q = next(o for o in others if path[-1] in set(pad_cells(o)))
         cells = commit(path, netinfo, nid, ww)

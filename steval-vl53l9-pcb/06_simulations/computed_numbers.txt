@@ -1,0 +1,55 @@
+# Extracted from steval-vl53l9.kicad_pcb
+net, total track length mm (per layer), min width mm, vias, series R if all segments were in series (mOhm, upper bound)
+/AP_CLK_IN            2.76  {'F.Cu': 0.84, 'B.Cu': 1.92}  w>=0.15  vias=1  R<=9
+/BYP_1V2              1.59  {'B.Cu': 1.59}  w>=0.15  vias=0  R<=5
+/BYP_1V8              1.65  {'B.Cu': 1.65}  w>=0.15  vias=0  R<=5
+/BYP_2V8              1.51  {'B.Cu': 1.51}  w>=0.15  vias=0  R<=5
+/EE_E0                4.40  {'B.Cu': 4.4}  w>=0.15  vias=0  R<=14
+/EE_E1                6.19  {'B.Cu': 6.19}  w>=0.15  vias=0  R<=20
+/EE_E2                4.73  {'B.Cu': 4.73}  w>=0.15  vias=0  R<=15
+/EE_WC                2.33  {'B.Cu': 2.33}  w>=0.15  vias=0  R<=8
+/HOST_AP_CLK         22.57  {'F.Cu': 7.56, 'B.Cu': 15.01}  w>=0.15  vias=2  R<=74
+/HOST_INTR           24.14  {'B.Cu': 24.14}  w>=0.15  vias=0  R<=79
+/HOST_IOVDD          41.89  {'F.Cu': 21.34, 'B.Cu': 10.77, 'In2.Cu': 9.78}  w>=0.25  vias=7  R<=82
+/HOST_SCL            31.63  {'F.Cu': 27.37, 'B.Cu': 4.26}  w>=0.15  vias=3  R<=104
+/HOST_SDA            29.65  {'B.Cu': 29.65}  w>=0.15  vias=0  R<=97
+/HOST_SYNC_IN        42.10  {'B.Cu': 42.1}  w>=0.15  vias=0  R<=138
+/HOST_XSHUT          32.20  {'F.Cu': 22.4, 'B.Cu': 6.92, 'In2.Cu': 2.89}  w>=0.15  vias=3  R<=106
+/LS_ENABLE           13.34  {'F.Cu': 10.43, 'B.Cu': 2.91}  w>=0.15  vias=2  R<=44
+/MIPI_CLK_N           9.73  {'F.Cu': 8.33, 'B.Cu': 1.4}  w>=0.20  vias=1  R<=24
+/MIPI_CLK_P          10.23  {'F.Cu': 6.75, 'B.Cu': 3.47}  w>=0.20  vias=1  R<=25
+/MIPI_D0_N            9.88  {'F.Cu': 8.48, 'B.Cu': 1.4}  w>=0.20  vias=1  R<=24
+/MIPI_D0_P           10.38  {'F.Cu': 6.9, 'B.Cu': 3.47}  w>=0.20  vias=1  R<=25
+/OSC_CLK              1.70  {'B.Cu': 1.7}  w>=0.15  vias=0  R<=6
+/OSC_OE               2.26  {'B.Cu': 2.26}  w>=0.15  vias=0  R<=7
+/P1V2                24.74  {'F.Cu': 12.98, 'B.Cu': 7.91, 'In2.Cu': 3.85}  w>=0.25  vias=4  R<=49
+/P1V8                76.70  {'F.Cu': 23.98, 'B.Cu': 35.38, 'In2.Cu': 17.34}  w>=0.15  vias=11  R<=159
+/P2V8                22.07  {'F.Cu': 15.65, 'B.Cu': 6.42}  w>=0.25  vias=3  R<=43
+/P3V3                65.11  {'F.Cu': 14.54, 'B.Cu': 50.57}  w>=0.25  vias=4  R<=128
+/PWR_EN              16.50  {'B.Cu': 16.5}  w>=0.15  vias=0  R<=54
+/SENSOR_AP_CLK        4.96  {'F.Cu': 0.82, 'B.Cu': 4.14}  w>=0.15  vias=1  R<=16
+/SENSOR_INTR         22.98  {'F.Cu': 22.23, 'B.Cu': 0.75}  w>=0.15  vias=1  R<=75
+/SENSOR_SCL          17.10  {'F.Cu': 5.66, 'B.Cu': 11.44}  w>=0.15  vias=2  R<=56
+/SENSOR_SDA          14.37  {'F.Cu': 5.8, 'B.Cu': 8.57}  w>=0.15  vias=2  R<=47
+/SENSOR_SYNC_IN       6.93  {'F.Cu': 5.82, 'B.Cu': 1.11}  w>=0.15  vias=1  R<=23
+/SENSOR_XSHUT         6.35  {'F.Cu': 4.89, 'B.Cu': 1.46}  w>=0.15  vias=1  R<=21
+
+# MIPI pairs
+MIPI_D0: N 9.877 mm, P 10.376 mm, intra-pair mismatch 0.499 mm = 3.4 ps at 6.8 ps/mm (ASSUMED er_eff 4.2)
+MIPI_CLK: N 9.727 mm, P 10.226 mm, intra-pair mismatch 0.499 mm = 3.4 ps at 6.8 ps/mm (ASSUMED er_eff 4.2)
+data-to-clock length difference 0.15 mm = 1 ps
+MIPI_D0: 4.28 of 10.38 mm (41 %) runs at the nominal 0.15 mm gap; the rest is fan-in/fan-out (pad pitch 0.95 mm at U3, 0.5 mm at J1) where the pair is loosely coupled (estimated up to about 2 x Z0 = 136 ohm)
+MIPI_CLK: 2.98 of 10.23 mm (29 %) runs at the nominal 0.15 mm gap; the rest is fan-in/fan-out (pad pitch 0.95 mm at U3, 0.5 mm at J1) where the pair is loosely coupled (estimated up to about 2 x Z0 = 136 ohm)
+
+# Differential impedance estimate (IPC-2141 microstrip + edge-coupling correction; accuracy about +-10 %)
+h=0.21 w=0.2 s=0.15 t=0.035 er=4.3 (all ASSUMED): Z0=67.8 ohm, Zdiff=102.8 ohm
+
+# Current capacity, IPC-2221 (10 K rise): I = k * dT^0.44 * A^0.725, k=0.048 outer / 0.024 inner, A in mil^2
+w=0.15 mm, 35 um: outer 0.60 A, inner 0.30 A
+w=0.25 mm, 35 um: outer 0.88 A, inner 0.44 A
+
+# LDO dissipation, worst case from VL53L9CX datasheet maximum ranging currents; RthJA 160 K/W (LDK130 SOT23-5)
+U5 2V8: (3.3-2.8) V * 40 mA = 20 mW -> +3 K (sensor load only)
+U6 1V8: (3.3-1.8) V * 10 mA = 15 mW -> +2 K (sensor load only)
+U7 1V2: (3.3-1.2) V * 120 mA = 252 mW -> +40 K (sensor load only)
+3V3 input worst case: 250 (VBAT_LDD) + 250 (VBAT_RX) + 40 + 10 + 120 = 670 mA (datasheet maxima, sum)

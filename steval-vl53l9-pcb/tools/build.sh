@@ -9,6 +9,7 @@ kicad-cli sch erc --severity-all --format report -o ../03_schematic/ERC_report.r
 kicad-cli sch export netlist --format kicadsexpr -o ../03_schematic/steval-vl53l9.net $P/steval-vl53l9.kicad_sch
 $PY gen_pcb.py
 $PY route.py || echo "ROUTING INCOMPLETE"
+$PY fab_notes.py
 kicad-cli pcb drc --severity-all --schematic-parity --format report -o ../05_pcb_layout/DRC_report.rpt $P/steval-vl53l9.kicad_pcb || true
 kicad-cli pcb drc --severity-all --schematic-parity --format json -o ../05_pcb_layout/DRC_report.json $P/steval-vl53l9.kicad_pcb || true
 $PY drc_summary.py ../05_pcb_layout/DRC_report.json | tee ../05_pcb_layout/DRC_summary.txt

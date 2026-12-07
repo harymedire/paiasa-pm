@@ -171,7 +171,7 @@ def fp_tqfn14():
         x, y, o = pads[n]
         s += smd(str(n), x, y, L if o == "h" else Wd, Wd if o == "h" else L, "roundrect")
     s += smd("15", 0, 0, 2.05, 2.05)
-    s += rect(-1.75, -1.75, 1.75, 1.75, "F.Fab") + rect(-2.3, -2.3, 2.3, 2.3, "F.CrtYd", 0.05)
+    s += rect(-1.75, -1.75, 1.75, 1.75, "F.Fab") + rect(-2.18, -2.18, 2.18, 2.18, "F.CrtYd", 0.05)
     s += line(-1.75, -1.75, -1.2, -1.75, "F.Fab") + dot(-1.3, -2.45, 0.15, "F.SilkS")
     for sx in (-1, 1):
         for sy in (-1, 1):

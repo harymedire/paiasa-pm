@@ -1,0 +1,49 @@
+** Drc report for steval-vl53l9.kicad_pcb **
+** Created on 2026-12-07T11:29:38+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 11 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.1400 mm, 107.8400 mm): Segment of J3 on B.Silkscreen
+    @(124.2000 mm, 109.9000 mm): PCB text '3V3-IOVDD-1V8' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.4778 mm, 120.0400 mm): Segment of C16 on B.Silkscreen
+    @(126.9425 mm, 120.1600 mm): Reference field of U7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.2622 mm, 111.0000 mm): Segment of C12 on B.Silkscreen
+    @(126.9425 mm, 111.1300 mm): Reference field of U5
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.9425 mm, 115.6000 mm): Reference field of U6
+    @(127.4778 mm, 115.4400 mm): Segment of C15 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(112.9600 mm, 109.1000 mm): Reference field of U2
+    @(112.6578 mm, 109.3600 mm): Segment of C5 on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.0000 mm, 102.0000 mm): PCB text 'VL53L9CX EVAL - RECONSTRUCTION' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.9425 mm, 111.1300 mm): Reference field of U5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.9425 mm, 120.1600 mm): Reference field of U7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.9425 mm, 115.6000 mm): Reference field of U6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(112.9600 mm, 109.1000 mm): Reference field of U2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.6000 mm, 119.8000 mm): Reference field of U4
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

@@ -17,7 +17,7 @@ q kicad-cli pcb export pos -o "$M/assembly/pick_and_place.csv" --format csv --un
 q kicad-cli pcb export ipcd356 -o "$M/gerber/steval-vl53l9.d356" "$PCB"
 
 # drawings
-q kicad-cli pcb export pdf -o "$M/drawings/fabrication_drawing.pdf" --layers "Edge.Cuts,User.Drawings,F.Fab" \
+q kicad-cli pcb export pdf -o "$M/drawings/fabrication_drawing.pdf" --layers "Edge.Cuts,User.Drawings" \
     --drill-shape-opt 2 --black-and-white "$PCB"
 q kicad-cli pcb export pdf -o "$M/drawings/assembly_top.pdf" --layers "F.Fab,F.SilkS,Edge.Cuts" --black-and-white "$PCB"
 q kicad-cli pcb export pdf -o "$M/drawings/assembly_bottom.pdf" --layers "B.Fab,B.SilkS,Edge.Cuts" --mirror --black-and-white "$PCB"

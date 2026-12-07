@@ -1,0 +1,2 @@
+reconstructed-schematic vs independent-transcription: 34 / 34 multi-pin nets -> IDENTICAL CONNECTIVITY
+reconstructed-schematic vs pcb: 34 / 34 multi-pin nets -> IDENTICAL CONNECTIVITY

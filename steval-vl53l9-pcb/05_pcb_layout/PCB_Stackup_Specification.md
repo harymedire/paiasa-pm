@@ -35,7 +35,7 @@ The fabricator must confirm or adjust the differential-pair geometry for their o
 
 | Net class | Layers | Geometry | Target | Basis |
 |-----------|--------|----------|--------|-------|
-| MIPI (MIPI_D0_P/N, MIPI_CLK_P/N) | F.Cu, B.Cu | 0.20 mm track / 0.15 mm gap, edge-coupled microstrip over the adjacent plane | 100 Ω ± 10 % differential | CSI-2 D-PHY nominal; closed-form estimate ≈ 104 Ω for the build above (`06_simulations/computed_numbers.txt`). **Not field-solved.** Fabricator to adjust width/gap for their stackup |
+| MIPI (MIPI_D0_P/N, MIPI_CLK_P/N) | F.Cu, B.Cu | 0.20 mm track / 0.15 mm gap, edge-coupled microstrip over the adjacent plane | 100 Ω ± 10 % differential | CSI-2 D-PHY nominal; closed-form estimate ≈ 103 Ω for the build above (`06_simulations/computed_numbers.txt`). **Not field-solved.** Fabricator to adjust width/gap for their stackup |
 
 Everything else is uncontrolled.
 

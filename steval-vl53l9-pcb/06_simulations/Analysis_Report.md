@@ -28,9 +28,10 @@ Sources: S4 = VL53L9CX datasheet, S6 = LDK130, S7 = PI4ULS3V204 (see `01_sources
 
 | Item | Value | Class |
 |------|-------|-------|
-| MIPI CSI-2 pairs | 2 pairs (D0, CLK), routed by hand as coupled pairs, one layer change each with ground-return vias from the fan-out | design |
+| MIPI CSI-2 pairs | 2 pairs (D0, CLK), placed by script before autorouting, one layer change each (F.Cu → B.Cu). Ground vias of the general fan-out are nearby; **no dedicated return vias were placed next to the signal vias** | design |
+| Coupled fraction | Only 41 % (D0) and 29 % (CLK) of each ≈ 10 mm pair runs at the nominal 0.15 mm gap; the rest is fan-out between the 0.95 mm pad pitch at U3 and 0.5 mm at J1, loosely coupled (estimated up to ≈ 136 Ω differential). Audit finding A-04 | extracted + INFERRED |
 | Geometry | 0.20 / 0.15 mm over a plane 0.21 mm away (ASSUMED stackup) | ASSUMED |
-| Estimated Zdiff | ≈ 104 Ω (IPC-2141 formula, ± 10 %) | INFERRED — fabricator must confirm |
+| Estimated Zdiff | ≈ 103 Ω (IPC-2141 formula, ± 10 %) | INFERRED — fabricator must confirm |
 | Pair lengths, intra-pair mismatch, data-to-clock mismatch | see `computed_numbers.txt` | extracted |
 | D-PHY skew budget | The CSI-2/D-PHY specification text was not consulted in this project; no numeric compliance claim is made. As a sanity figure, 1 mm ≈ 6.8 ps, small compared with a bit period of about 1 ns at 1 Gbit/s | INFERRED |
 | Reference plane continuity | F.Cu sections run over In1 (solid, no tracks). B.Cu sections run over In2, which the router keeps free of tracks within 0.4 mm of the pairs | design, checked by rule in `tools/route.py` |

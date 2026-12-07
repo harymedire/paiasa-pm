@@ -43,6 +43,24 @@ d0 = sum(sum(stats[netname('MIPI_D0' + x)]['len'].values()) for x in ('_N', '_P'
 ck = sum(sum(stats[netname('MIPI_CLK' + x)]['len'].values()) for x in ('_N', '_P')) / 2
 out(f"data-to-clock length difference {abs(d0 - ck):.2f} mm = {abs(d0 - ck) * 6.8:.0f} ps")
 
+def _segs(n):
+    return [(pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y), pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y), t.GetLayer())
+            for t in b.GetTracks() if t.GetNetname() == n and t.Type() != pcbnew.PCB_VIA_T]
+def _dist(px, py, sg):
+    x1, y1, x2, y2, _ = sg; vx, vy = x2 - x1, y2 - y1; L2 = vx * vx + vy * vy
+    t = max(0, min(1, ((px - x1) * vx + (py - y1) * vy) / L2)) if L2 else 0
+    return math.hypot(px - x1 - t * vx, py - y1 - t * vy)
+for pair in ("MIPI_D0", "MIPI_CLK"):
+    N, P = _segs(netname(pair + "_N")), _segs(netname(pair + "_P"))
+    tot = cpl = 0.0
+    for sg in P:
+        L = math.hypot(sg[2] - sg[0], sg[3] - sg[1]); k = max(1, int(L / 0.05))
+        for i in range(k):
+            x = sg[0] + (sg[2] - sg[0]) * (i + .5) / k; y = sg[1] + (sg[3] - sg[1]) * (i + .5) / k
+            dd = min([_dist(x, y, n) for n in N if n[4] == sg[4]] or [9])
+            tot += L / k; cpl += L / k if abs(dd - 0.35) < 0.03 else 0
+    out(f"{pair}: {cpl:.2f} of {tot:.2f} mm ({100 * cpl / tot:.0f} %) runs at the nominal 0.15 mm gap; the rest is fan-in/fan-out (pad pitch 0.95 mm at U3, 0.5 mm at J1) where the pair is loosely coupled (estimated up to about 2 x Z0 = 136 ohm)")
+
 out()
 out("# Differential impedance estimate (IPC-2141 microstrip + edge-coupling correction; accuracy about +-10 %)")
 h, w, s_, t, er = 0.21, 0.20, 0.15, 0.035, 4.3

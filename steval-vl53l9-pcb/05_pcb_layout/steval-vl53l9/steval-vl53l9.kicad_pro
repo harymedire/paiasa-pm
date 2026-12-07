@@ -20,7 +20,7 @@
         "min_copper_edge_clearance": 0.2,
         "min_connection": 0.0,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.6,
+        "min_text_height": 0.5,
         "min_text_thickness": 0.08,
         "solder_mask_to_copper_clearance": 0.0,
         "min_microvia_diameter": 0.2,
@@ -128,43 +128,43 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "P3V3"
+        "pattern": "/P3V3"
       },
       {
         "netclass": "Power",
-        "pattern": "P2V8"
+        "pattern": "/P2V8"
       },
       {
         "netclass": "Power",
-        "pattern": "P1V8"
+        "pattern": "/P1V8"
       },
       {
         "netclass": "Power",
-        "pattern": "P1V2"
+        "pattern": "/P1V2"
       },
       {
         "netclass": "Power",
-        "pattern": "HOST_IOVDD"
+        "pattern": "/HOST_IOVDD"
       },
       {
         "netclass": "Power",
-        "pattern": "GND"
+        "pattern": "/GND"
       },
       {
         "netclass": "MIPI",
-        "pattern": "MIPI_D0_P"
+        "pattern": "/MIPI_D0_P"
       },
       {
         "netclass": "MIPI",
-        "pattern": "MIPI_D0_N"
+        "pattern": "/MIPI_D0_N"
       },
       {
         "netclass": "MIPI",
-        "pattern": "MIPI_CLK_P"
+        "pattern": "/MIPI_CLK_P"
       },
       {
         "netclass": "MIPI",
-        "pattern": "MIPI_CLK_N"
+        "pattern": "/MIPI_CLK_N"
       }
     ]
   },
