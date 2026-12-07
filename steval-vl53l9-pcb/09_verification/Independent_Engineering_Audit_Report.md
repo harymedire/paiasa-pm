@@ -18,7 +18,7 @@ performed with the evidence available, on a point where an error would make the 
 | Schematic ERC | `kicad-cli sch erc --severity-all` | 0 errors, 0 warnings (`03_schematic/ERC_report.rpt`). Three rule classes are switched off in the project file and therefore not part of this result: `lib_symbol_issues`, `footprint_link_issues`, `endpoint_off_grid` (generated symbols are not in a global library; pins are placed on a 1.27 mm grid by the generator) |
 | Schematic vs independent transcription | `tools/verify_netlist.py` | 34 / 34 multi-pin nets identical connectivity |
 | Schematic vs PCB pad nets | same | 34 / 34 identical |
-| PCB DRC incl. schematic parity | `kicad-cli pcb drc --severity-all --schematic-parity` | 0 errors, 0 unconnected items, 0 parity issues, 11 warnings (6 `silk_over_copper`, 5 `silk_overlap` — legend touching pads/other legend; cosmetic, the fabricator clips legend at mask openings). Summary in `05_pcb_layout/DRC_summary.txt` |
+| PCB DRC incl. schematic parity | `kicad-cli pcb drc --severity-all --schematic-parity` | 0 errors, 0 unconnected items, 0 parity issues, 10 warnings (5 `silk_over_copper`, 5 `silk_overlap` — legend touching pads/other legend; cosmetic, the fabricator clips legend at mask openings). Summary in `05_pcb_layout/DRC_summary.txt` |
 | DRC rule set | project file | min. clearance 0.127 mm (net classes), board minimum 0.1 mm, min. hole 0.2 mm, copper-to-edge 0.2 mm. These are this project's rules, not a specific fabricator's |
 | BOM vs ST BOM | `tools/gen_bom.py` | 21 / 21 lines match |
 | Gerber/drill readability | `gerbv` 2.x render of all copper layers, mask, drill | Files load and register with each other. gerbv prints "Unknown RS-274X extension %TD%" (an X2 attribute it does not know) — harmless |

@@ -210,7 +210,7 @@ def build():
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         b.Add(t); return t
-    text("VL53L9CX EVAL - RECONSTRUCTION", 15.0, 2.0, pcbnew.F_SilkS, 0.8)
+    text("VL53L9CX EVAL - RECONSTRUCTION", 15.0, 2.0, pcbnew.F_SilkS, 0.55)
     text("FOR EVALUATION ONLY\nNOT AN ST PRODUCT", 14.0, 8.3, pcbnew.F_SilkS, 0.75)
     text("PCB4600A-EQ R1", 15.0, 28.4, pcbnew.F_SilkS, 0.8)
     text("LABEL 10x3MM", 3.3, 20.0, pcbnew.F_Fab, 0.7, 0.1, 90)

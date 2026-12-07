@@ -1,8 +1,8 @@
 ** Drc report for steval-vl53l9.kicad_pcb **
-** Created on 2026-12-07T11:29:38+0000 **
+** Created on 2026-12-07T12:29:01+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 11 DRC violations **
+** Found 10 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(127.1400 mm, 107.8400 mm): Segment of J3 on B.Silkscreen
@@ -23,9 +23,6 @@
     Rule: board setup constraints silk; warning
     @(112.9600 mm, 109.1000 mm): Reference field of U2
     @(112.6578 mm, 109.3600 mm): Segment of C5 on B.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(115.0000 mm, 102.0000 mm): PCB text 'VL53L9CX EVAL - RECONSTRUCTION' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(126.9425 mm, 111.1300 mm): Reference field of U5

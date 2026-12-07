@@ -10776,6 +10776,17 @@
 		(layer "F.Fab")
 		(uuid "3c8ec6cf-ab83-41fe-819d-bbb4c9855791")
 	)
+	(gr_text "VL53L9CX EVAL - RECONSTRUCTION"
+		(at 115 102 0)
+		(layer "F.SilkS")
+		(uuid "ffe71c1e-ccaf-4558-9086-bbac81567662")
+		(effects
+			(font
+				(size 0.55 0.55)
+				(thickness 0.12)
+			)
+		)
+	)
 	(gr_text "FOR EVALUATION ONLY\nNOT AN ST PRODUCT"
 		(at 114 108.3 0)
 		(layer "F.SilkS")
@@ -10783,17 +10794,6 @@
 		(effects
 			(font
 				(size 0.75 0.75)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "VL53L9CX EVAL - RECONSTRUCTION"
-		(at 115 102 0)
-		(layer "F.SilkS")
-		(uuid "ffe71c1e-ccaf-4558-9086-bbac81567662")
-		(effects
-			(font
-				(size 0.8 0.8)
 				(thickness 0.12)
 			)
 		)

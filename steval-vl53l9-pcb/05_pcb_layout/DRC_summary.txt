@@ -1,7 +1,7 @@
-KiCad 9.0.9 DRC of steval-vl53l9.kicad_pcb at 2026-12-07T11:29:37+0000
-violations: 11
-  warning  silk_over_copper             6
+KiCad 9.0.9 DRC of steval-vl53l9.kicad_pcb at 2026-12-07T12:29:00+0000
+violations: 10
+  warning  silk_over_copper             5
   warning  silk_overlap                 5
 unconnected_items: 0
 schematic_parity: 0
-TOTAL errors: 0  warnings: 11
+TOTAL errors: 0  warnings: 10

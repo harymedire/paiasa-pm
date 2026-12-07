@@ -32,7 +32,7 @@ Confirm against your fabricator's capabilities before ordering.
 | Copper to edge | ≥ 0.2 mm (router keeps 0.35 mm) | 0.2 mm |
 | Smallest pad pitch | 0.4 mm (U4 WLCSP, diagonal), 0.5 mm (U1, U2, J1) | fine-pitch assembly needed |
 | Solder-mask web | min. 0.16 mm (U4) | 0.1 mm |
-| DRC | 0 errors, 11 legend warnings | — |
+| DRC | 0 errors, 10 legend warnings | — |
 
 ## Items needing attention
 

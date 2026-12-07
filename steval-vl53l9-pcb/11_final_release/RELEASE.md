@@ -24,6 +24,7 @@ Project status: **ENGINEERING REVIEW** (not released for prototype manufacture; 
 | Prototype testing plan | `10_prototype_testing/Prototype_Test_Plan.md` |
 | Risk & assumption register | `11_final_release/Risk_and_Assumption_Register.md` |
 | Original vs reconstructed comparison | `11_final_release/Original_vs_Reconstructed.md` |
+| Combined PDF report (summary in Bosnian + all reports) | `11_final_release/STEVAL-VL53L9_Rekonstrukcija_Izvjestaj.pdf` |
 | Fabrication data archive | `11_final_release/PCB4600A-EQ_R1_fabrication.zip` (Gerber, drill, drawings, placement, BOM, stackup) |
 
 To move to READY FOR PROTOTYPE: close audit items A-01, A-02, A-03.

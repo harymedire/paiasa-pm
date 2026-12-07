@@ -13,7 +13,7 @@ Nothing has been built or tested. Details: `09_verification/Independent_Engineer
 | Check | Result |
 |-------|--------|
 | ERC (KiCad 9.0.9) | 0 errors, 0 warnings |
-| DRC incl. schematic parity | 0 errors, 0 unconnected, 11 legend warnings |
+| DRC incl. schematic parity | 0 errors, 0 unconnected, 10 legend warnings |
 | Netlist vs independent transcription of the ST schematic | 34/34 nets identical |
 | BOM vs ST BOM | 21/21 lines |
 | Simulation (SI/PI/thermal/optical) | not run — hand calculations only |
